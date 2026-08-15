@@ -159,3 +159,106 @@ def buscar_mayor_gasto():
                 mayor = gasto
 
         return mayor
+
+# Funcionalidad realizada por Ariel
+
+def mostrar_reporte():
+
+    if presupuesto_actual == None:
+
+        print("\nPrimero debe registrar un presupuesto.")
+
+    else:
+
+        gastos = presupuesto_actual["gastos"]
+
+        print("\n================================")
+        print("       REPORTE DE GASTOS")
+        print("================================")
+
+        print(
+            "Presupuesto: C$",
+            presupuesto_actual["presupuesto"]
+        )
+
+        if len(gastos) == 0:
+
+            print("No hay gastos registrados.")
+
+        else:
+
+            total = calcular_total()
+            promedio = calcular_promedio()
+            mayor = buscar_mayor_gasto()
+
+            restante = (
+                presupuesto_actual["presupuesto"] - total
+            )
+
+            print("Total gastado: C$", total)
+            print("Promedio de gastos: C$", promedio)
+
+            print("\nMayor gasto:")
+            print("Nombre:", mayor["nombre"])
+            print("Monto: C$", mayor["monto"])
+
+            print("\nDinero restante: C$", restante)
+
+            if restante > 0:
+
+                print("Estado: Dentro del presupuesto.")
+
+            elif restante == 0:
+
+                print("Estado: Presupuesto utilizado completamente.")
+
+            else:
+
+                print("Estado: Presupuesto excedido.")
+
+
+def menu():
+
+    opcion = ""
+
+    while opcion != "0":
+
+        print("\n================================")
+        print("   ANALISIS Y CONTROL DE GASTOS")
+        print("================================")
+        print("1. Registrar nuevo presupuesto")
+        print("2. Registrar gastos")
+        print("3. Mostrar gastos")
+        print("4. Mostrar reporte")
+        print("0. Salir")
+        print("================================")
+
+        opcion = input("Seleccione una opcion: ")
+
+        if opcion == "1":
+
+            registrar_presupuesto()
+
+        elif opcion == "2":
+
+            registrar_gastos()
+
+        elif opcion == "3":
+
+            mostrar_gastos()
+
+        elif opcion == "4":
+
+            mostrar_reporte()
+
+        elif opcion == "0":
+
+            print("Programa finalizado.")
+
+        else:
+
+            print("Opcion incorrecta. Intente nuevamente.")
+
+
+if __name__ == "__main__":
+    menu()
