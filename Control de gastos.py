@@ -111,3 +111,51 @@ def mostrar_gastos():
                 )
 
                 numero = numero + 1
+
+# Funcionalidad realizada por Hanny
+
+def calcular_total():
+
+    total = 0
+
+    for gasto in presupuesto_actual["gastos"]:
+
+        total = total + gasto["monto"]
+
+    return total
+
+
+def calcular_promedio():
+
+    cantidad = len(presupuesto_actual["gastos"])
+
+    if cantidad == 0:
+
+        return 0
+
+    else:
+
+        total = calcular_total()
+
+        promedio = int(total / cantidad)
+
+        return promedio
+
+
+def buscar_mayor_gasto():
+
+    if len(presupuesto_actual["gastos"]) == 0:
+
+        return None
+
+    else:
+
+        mayor = presupuesto_actual["gastos"][0]
+
+        for gasto in presupuesto_actual["gastos"]:
+
+            if gasto["monto"] > mayor["monto"]:
+
+                mayor = gasto
+
+        return mayor
